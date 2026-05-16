@@ -1,26 +1,164 @@
 @import "tailwindcss";
 
+@theme {
+  --color-bg-base: #050505;
+  --color-accent: #E8190F;
+  --color-accent-muted: rgba(232, 25, 15, 0.1);
+  --color-glass: rgba(255, 255, 255, 0.02);
+  --color-glass-border: rgba(255, 255, 255, 0.08);
+  --color-glass-highlight: rgba(255, 255, 255, 0.15);
+  
+  --font-monument: "Monument Extended", sans-serif;
+  --font-technical: "JetBrains Mono", monospace;
+  --font-sans: "Inter", sans-serif;
+  
+  --radius-none: 0px;
+  --radius-sm: 2px;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #080506;
+  --foreground: #ffffff;
+  --accent: #E8190F;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  overflow-x: hidden;
+  cursor: none; /* Custom cursor will be used */
+}
+
+/* Global Grain Texture Overlay */
+body::after {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9999;
+  background-image: url("/textures/noise.png");
+  opacity: 0.05;
+}
+
+/* Typography Base */
+h1, h2, h3 {
+  font-family: var(--font-monument);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+p, .narrative {
+  font-family: var(--font-sans);
+  font-weight: 300;
+  letter-spacing: -0.01em;
+}
+
+.font-serif {
+  font-family: "Instrument Serif", serif;
+  font-style: italic;
+}
+
+.font-technical {
+  font-family: var(--font-technical);
+}
+
+.specs {
+  font-family: var(--font-technical);
+}
+
+/* H2 Underline on last word */
+h2 .last-word {
+  position: relative;
+}
+
+h2 .last-word::after {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background-color: var(--accent);
+}
+
+/* Glassmorphism Refined */
+.glass {
+  background: linear-gradient(135deg, var(--color-glass), rgba(255, 255, 255, 0.01));
+  backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid var(--color-glass-border);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.8);
+  position: relative;
+  overflow: hidden;
+}
+
+.glass::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-glass-highlight), transparent);
+  opacity: 0.5;
+}
+
+/* Technical UI Elements */
+.tech-border {
+  position: relative;
+}
+
+.tech-border::before,
+.tech-border::after,
+.tech-border-inner::before,
+.tech-border-inner::after {
+  content: "";
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-color: var(--color-accent);
+  border-style: solid;
+  opacity: 0.5;
+}
+
+.tech-border::before { top: 0; left: 0; border-width: 1px 0 0 1px; }
+.tech-border::after { top: 0; right: 0; border-width: 1px 1px 0 0; }
+
+.scanline {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    transparent 50%,
+    rgba(255, 255, 255, 0.02) 50%
+  );
+  background-size: 100% 4px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.glow-point {
+  position: absolute;
+  width: 150px;
+  height: 150px;
+  background: radial-gradient(circle, var(--color-accent-muted) 0%, transparent 70%);
+  filter: blur(40px);
+  pointer-events: none;
+}
+
+/* Hide scrollbar for smooth scrolling */
+::-webkit-scrollbar {
+  display: none;
+}
+html {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
 }
